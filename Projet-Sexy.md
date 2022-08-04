@@ -2,7 +2,60 @@ Dans cette page, on documente les choses à faire rapidement pour avoir un PML s
 
 # Révision de syntaxe
 
-# Système de module
+## application sans espaces prioritaires sur l'application avec espace(s)
+
+```
+f S(x) =  f (S(x)).
+```
+
+L'application des variants à argument est une application normale.
+
+Faut-il faire cà aussi pour les infix ?
+
+```
+f x+1 = f (x+1)
+f x + 1 = (f x) + 1
+```
+
+Je ne suis pas sur, je préfère toutes les applications prioritaires sur les
+les infix et espace non significatif sur les infix.
+
+
+## pas de restrictions sur les idents. Par contre je vois plusieurs possibilités
+pour reconnaitre les variants
+
+ a) ce que je viens de faire: unbound -> variant et on optimise les messages d'erreurs
+ b) une marque prefix ou suffix genre `$S` ou `#S` comme tu suggérais dans le mail
+ c) unicode (fraktur ? BOF)
+ d) autre ?
+
+## accolades pour les blocs, toujours optionnelles, donc deux syntaxes dans certains cas:
+  
+  * `\lambda x y z . t` ou `fun x y z { t }`
+  * `if c then a else b` (ou? `a if c else b`) ou `if c { a } else { b }`
+  etc ...
+
+## crochets pour les records!!!! parenthèse pour les tuples. Avec la convention
+  qui émerge de mettre des records dans les variants, le code commençait à faire ça!
+
+  Plutôt une vigule pour séparer les champs des records.
+
+## au niveau type plus homogène entre somme et produit:
+
+  Somme:
+    `A of x | B of y`
+    A of x + B of y
+    x + y = Pi1 of x + Pi2 of y
+    Si les variants on un caractère spécial, disons $ x + y = $1 of x + $2 of y
+    le black bold 0 pour la somme vide
+
+  Produit:
+    A : x * B : y
+    x * y = 1 : x * 2 : y
+    (* ou le caractère unicode \times)
+    le black bold 1 pour le produit vide
+
+#Système de module
 
 # auto_prove un peu plus stable.
 
