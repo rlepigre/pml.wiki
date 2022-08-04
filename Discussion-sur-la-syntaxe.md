@@ -4,7 +4,16 @@ Dans cette page, on documente des améliorations possibles de la syntaxe de PML,
 
 ## Application de constructeurs
 
-**Idée (Christophe) :** rendre les espaces significatifs, avec les applications sans espace prioritaires sur l'application avec espace. L'expression `f S(x)` est donc reconnue comme `f (S(x))`. L'application des variants à argument est une application normale.
+**Le problème de départ (Rodolphe, soulevé par Christophe) :** lorsqu'un constructeur à pour argument un record, dans la syntaxe actuelle de PML, on a beaucoup de crochets et de parenthèses. Par exemple dans `Cons[{hd = x; tl = xs}]`, on pourrait vouloir éliminer un des deux niveau de "parenthésage". Il faut quand même souligner les avantages et inconvénients de l'approche actuelle :
+- (+) Pas d'ambiguïté pour le parsing, on sait qu'on a affaire à un constructeur dés qu'on rencontre le `[`.
+- (+) On a automatiquement `f S[x]` reconnu comme `f (S[x])` comme `S[x]` est parsé comme un atome.
+- (+) pas besoin de distinction syntactique entre les noms de constructeurs et les variables ou labels.
+- (-) La syntaxe naturelle pour les constructeurs sans arguments est `S[{}]`, abrégé en `S[]`, mais c'est un peu lourd.
+- (-) La séquence `S[{...}]` est un peu lourde.
+
+### Rendre les espaces significatifs (Christophe)
+
+Rendre les espaces significatifs, avec les applications sans espace prioritaires sur l'application avec espace. L'expression `f S(x)` est donc reconnue comme `f (S(x))`. L'application des variants à argument est une application normale.
 
 **Rodolphe :** je n'aime pas trop cette idée, c'est pas assez usuel. 
 
@@ -14,20 +23,19 @@ Dans cette page, on documente des améliorations possibles de la syntaxe de PML,
 
 **Rodolphe :** non non non ! Il faut repartir du problème qu'on essaye de résoudre, on va trop loin.
 
-**Le problème de départ (Rodolphe, soulevé par Christophe) :** lorsqu'un constructeur à pour argument un record, dans la syntaxe actuelle de PML, on a beaucoup de crochets et de parenthèses. Par exemple dans `Cons[{hd = x; tl = xs}]`, on pourrait vouloir éliminer un des deux niveau de "parenthésage". Il faut quand même souligner les avantages et inconvénients de l'approche actuelle :
-- (+) Pas d'ambiguïté pour le parsing, on sait qu'on a affaire à un constructeur dés qu'on rencontre le `[`.
-- (+) On a automatiquement `f S[x]` reconnu comme `f (S[x])` comme `S[x]` est parsé comme un atome.
-- (+) pas besoin de distinction syntactique entre les noms de constructeurs et les variables ou labels.
-- (-) La syntaxe naturelle pour les constructeurs sans arguments est `S[{}]`, abrégé en `S[]`, mais c'est un peu lourd.
-- (-) La séquence `S[{...}]` est un peu lourde.
+### Classe syntactique distincte pour les variants (Rodolphe, par mail)
 
-## pas de restrictions sur les idents. Par contre je vois plusieurs possibilités
-pour reconnaitre les variants
+Utiliser une marque préfixe ou suffixe pour les variants, par exemple `$S` ou `#S`.
+- (+) Plus besoin des crochets, on peut appliquer un variant avec l'application "normale".
+- (+) On peut faire `#cons {hd = x; tl = xs}`, qui est moins lourd que `Cons[{hd = x; tl = xs}]` (même nombre de caractères).
+- (-) On a besoin de parenthèses pour `f (#S x)`, au lieu de `f S[x]` avant (2 caractèrs de plus au total).
+- (-) Confusion possible : appliquer un constructeur ce n'est pas comme appliquer une fonction.
 
- a) ce que je viens de faire: unbound -> variant et on optimise les messages d'erreurs
- b) une marque prefix ou suffix genre `$S` ou `#S` comme tu suggérais dans le mail
- c) unicode (fraktur ? BOF)
- d) autre ?
+**Conclusion (Rodolphe) :** ce qu'on a maintenant n'est pas si mal, et est plus concis en général (même si l'apparence est légèrement plus lourde, principalement sur les exemples triviaux).
+
+### Variable "unbound" = variant (Christophe)
+
+Pour ça on doit optimiser les messages d'erreur, pour ne pas "confuser" l'utilisateur, mais ça à l'air de pouvoir marcher.
 
 ## accolades pour les blocs, toujours optionnelles, donc deux syntaxes dans certains cas:
   
