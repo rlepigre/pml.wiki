@@ -1,3 +1,50 @@
 Ici on documente les idées qui ne seront pas implantées tout de suite, en général car la théorie n'est pas prête
 
 # effet = callcc + exception
+
+On se propose d'avoir des effets algébriques comme en OCaml 5.0 mais sans limitation sur les continuations
+(ou peut les restorer plusieurs fois) et sans déclaration avant des effets.
+
+```
+try
+  ... raise (C[x]) ...
+with
+  C[x,alpha] -> ... restore t alpha ...
+```
+
+
+L'idée est que try with marche comme des exceptions usuelles, mais le raise
+capture la continuation que l'on peut restaurer. Si on n'utilise pas la
+continuation, on a les exceptions habituelles.
+
+Le type des fonctions et le signe |- du séquent sont alors annotés par C+ si on
+peut lever l'exception C et C- si on peut encore restaurer une continuation
+capturée sous un C. C tout court si on a les deux.
+
+La règle importante du delim (les autres sont assez faciles) est alors
+
+```
+|-_C-,⋯ t : u
+----------------------
+|-_⋯    delim C t : u
+```
+
+si ni t ni u ne mentionne C dans les annotation des flèches
+(y compris dans les epsilons).
+
+Je suis en train de regarder la sémantique, mais ce n'est pas si simple
+de justifier cette règle. La régle actuelle du delim utilise vraiment le
+modèle, en disant que si le type ne contient pas de flèche classique, il
+ne depend pas de bottom et on peut changer bottom! Là il faut mettre
+ensemble des bottom_C et pour l'instant j'ai du mal.
+
+Pour exemple la preuve de `[ Inl of A; Inl of (non A) ]` (tier exclu) est alors
+
+```
+try
+  Inl (raise C[x])
+with
+  C[x,alpha] → Inr (fun a { restore a alpha })
+̀```
+
+Ce qui donne un code assez clair.
