@@ -31,7 +31,7 @@ pour reconnaitre les variants
 
 ## accolades pour les blocs, toujours optionnelles, donc deux syntaxes dans certains cas:
   
-  * `\lambda x y z . t` ou `fun x y z { t }`
+  * `fun x y z -> t` ou `fun x y z { t }`
   * `if c then a else b` (ou? `a if c else b`) ou `if c { a } else { b }`
   etc ...
 
