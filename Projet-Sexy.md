@@ -1,6 +1,14 @@
 Dans cette page, on documente les choses à faire rapidement pour avoir un PML sexy que l'on peut montrer.
 
-# un compilateur ?
+# Compilateur
+
+Le langage étant petit, c'est facile si les variants et les labels de record sont codés par leur hash
+et si on ne cherche pas trop à optimiser les appels de fonctions.
+
+Le mieux est alors de coder les appels de fonctions avec des tails call et un argument pour la pile,
+en utilisant l'une des calling convention de LLVM qui autorise les tails calls.
+
+GC: Boehm ?
 
 # Révision de syntaxe
 
