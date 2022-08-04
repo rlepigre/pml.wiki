@@ -43,22 +43,35 @@ pour reconnaitre les variants
 ## au niveau type plus homogène entre somme et produit:
 
 ### Somme:
-    * `A of x | B of y` ou bien  `A of x + B of y`
-    * `x + y` = `Pi1 of x + Pi2 of y`
-    ou si les variants on un caractère spécial, disons $, `x + y` = `$1 of x + $2 of y`
 
-    C'est un argument fort pour le caratère préfixant les variants.
-    * le black bold 0 unicode pour la somme vide
+* `A of x | B of y` ou bien  `A of x + B of y`
+* `x + y` = `Pi1 of x + Pi2 of y` ou si les variants on un caractère spécial, disons $, `x + y` = `$1 of x + $2 of y`
+C'est un argument fort pour le caratère préfixant les variants.
+* le black bold 0 unicode pour la somme vide
 
-  Produit:
-    A : x * B : y
-    x * y = 1 : x * 2 : y
-    (* ou le caractère unicode \times)
-    le black bold 1 pour le produit vide
+### Produit:
 
-#Système de module
+* `A : x * B : y`
+* `x * y = 1 : x * 2 : y` (* ou le caractère unicode \times)
+* le black bold 1 pour le produit vide
 
+# Système de modules
+
+Pour avoir un système de module, il faut transformer la syntaxe du toplevel de PML en un ensemble de sucre syntaxique qui
+utilisent:
+
+* Les records pour les champs calculer 
+* les existentiels pour les types/expressions abstraites. 
+* des redexs pour encoder des types ou expressions concrète.
+* la dot notation qui permet d'accéder aux existentiels.
+* des sous records pour les définitions mutuellement récursives de valeurs
+* des tuples au niveau des expressions ou des paramètres en plus pour les types/expressions mutuellement récursive
+* des let remontés devant le record pour des définitions privées.
+ 
 # auto_prove un peu plus stable.
+
+Trop de preuves auto qui ne passent pas devraient passer. Le fait que l'on ait un retour vers le futur dans Timed
+a permis déjà des améliorations et un gain de performance. Il reste des bugs en particulier en présence de record.
 
 # return syntactic sugar
 
