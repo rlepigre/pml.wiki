@@ -45,7 +45,7 @@ try
   Inl (raise C[x])
 with
   C[x,alpha] → Inr (fun a { restore a alpha })
-̀```
+```
 
 Ce qui donne un code assez clair.
 
