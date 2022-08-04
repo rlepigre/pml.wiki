@@ -1,25 +1,18 @@
-Dans cette page, on documente les choses à faire rapidement pour avoir un PML sexy que l'on peut montrer.
+Dans cette page, on documente des améliorations possibles de la syntaxe de PML, pour rendre le langage plus montrable à court terme.
 
 # Révision de syntaxe
 
-## applications sans espace prioritaires sur l'application avec espace(s)
+## Application de constructeurs
 
-```
-f S(x) =  f (S(x)).
-```
+**Idée (Christophe) :** rendre les espaces significatifs, avec les applications sans espace prioritaires sur l'application avec espace. L'expression `f S(x)` est donc reconnue comme `f (S(x))`. L'application des variants à argument est une application normale.
 
-L'application des variants à argument est une application normale.
+**Rodolphe :** je n'aime pas trop cette idée, c'est pas assez usuel. 
 
-Faut-il faire cà aussi pour les infix ?
+**Question (Christophe) :** Faut-il faire ça aussi pour les infix ? On aurait `f x+1` reconnu comme `f (x+1)`, et `f x + 1` reconnu comme `(f x) + 1`.
 
-```
-f x+1 = f (x+1)
-f x + 1 = (f x) + 1
-```
+**Christophe :** Je ne suis pas sur, je préfère toutes les applications prioritaires sur les les infix et espace non significatif sur les infix.
 
-Je ne suis pas sur, je préfère toutes les applications prioritaires sur les
-les infix et espace non significatif sur les infix.
-
+**Rodolphe :** non non non !
 
 ## pas de restrictions sur les idents. Par contre je vois plusieurs possibilités
 pour reconnaitre les variants
