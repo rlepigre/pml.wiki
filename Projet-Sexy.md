@@ -1,4 +1,6 @@
-Dans cette page, on documente les choses à faire rapidement pour avoir un PML sexy.
+Dans cette page, on documente les choses à faire rapidement pour avoir un PML sexy que l'on peut montrer.
+
+# un compilateur ?
 
 # Révision de syntaxe
 
