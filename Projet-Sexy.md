@@ -1,15 +1,5 @@
 Dans cette page, on documente les choses à faire rapidement pour avoir un PML sexy que l'on peut montrer.
 
-# Compilateur
-
-Le langage étant petit, c'est facile si les variants et les labels de record sont codés par leur hash
-et si on ne cherche pas trop à optimiser les appels de fonctions.
-
-Le mieux est alors de coder les appels de fonctions avec des tails call et un argument pour la pile,
-en utilisant l'une des calling convention de LLVM qui autorise les tails calls.
-
-GC: Boehm ?
-
 # Révision de syntaxe
 
 ## applications sans espace prioritaires sur l'application avec espace(s)
@@ -87,3 +77,23 @@ a permis déjà des améliorations et un gain de performance. Il reste des bugs 
 
 See example https://github.com/rlepigre/pml/blob/check_sub/tests/return.pml
 
+# Compilateur
+
+Le langage étant petit, c'est facile si les variants et les labels de record sont codés par leur hash
+et si on ne cherche pas trop à optimiser les appels de fonctions.
+
+Le mieux est alors de coder les appels de fonctions avec des tails call et un argument pour la pile,
+en utilisant l'une des calling convention de LLVM qui autorise les tails calls.
+
+GC: Boehm ?
+
+# Types de base
+
+Il faudraut avoir au moins
+* entiers de gmp 
+* int32, int64, ...
+* float32, float64
+* tableau immutable
+* caractère et chaîne
+
+Problème: quels axiomes pour certains de ces types ? isomorphisme avec une définition en PML2 pure ?
