@@ -17,6 +17,7 @@ Dans cette page, on documente des améliorations possibles de la syntaxe de PML,
 **Le problème de départ (Rodolphe, soulevé par Christophe) :** lorsqu'un constructeur à pour argument un record, dans la syntaxe actuelle de PML, on a beaucoup de crochets et de parenthèses. Par exemple dans `Cons[{hd = x; tl = xs}]`, on pourrait vouloir éliminer un des deux niveau de "parenthésage". Il faut quand même souligner les avantages et inconvénients de l'approche actuelle :
 - (+) Pas d'ambiguïté pour le parsing, on sait qu'on a affaire à un constructeur dés qu'on rencontre le `[`.
 - (+) On a automatiquement `f S[x]` reconnu comme `f (S[x])` comme `S[x]` est parsé comme un atome.
+- (+) pas besoin de distinction syntactique entre les noms de constructeurs et les variables ou labels.
 - (-) La syntaxe naturelle pour les constructeurs sans arguments est `S[{}]`, abrégé en `S[]`, mais c'est un peu lourd.
 - (-) La séquence `S[{...}]` est un peu lourde.
 
