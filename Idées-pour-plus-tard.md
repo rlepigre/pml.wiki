@@ -1,6 +1,14 @@
 Ici on documente les idées qui ne seront pas implantées tout de suite, en général car la théorie n'est pas prête
 
-# effet = callcc + exception
+# Compilateur optimisé
+
+On peut ensuite essayer de récupérer les optimisation de PML1, mais PML2 possède des types vraiment
+abstrait et on perd la data flow analysis gratuite de PML1. On peut faire quelque-chose en ajoutant
+des graphes à chaque noeud de type représentant une approximation des types et des relations
+entre ces graphes (qui deviennent des bi-graphes) représentant le sous typage. On devrait alors récupérer les
+super optimisations de PML1 qui faisant de l'évaluation partielle piloté par le typage. 
+
+# Effet algébrique = callcc + exception
 
 On se propose d'avoir des effets algébriques comme en OCaml 5.0 mais sans limitation sur les continuations
 (ou peut les restorer plusieurs fois) et sans déclaration avant des effets.
