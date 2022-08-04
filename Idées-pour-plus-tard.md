@@ -48,3 +48,17 @@ with
 ̀```
 
 Ce qui donne un code assez clair.
+
+# Code impératif
+
+Une première idée est un module style timed dans aucune restriction sur la gestion du temps. 
+On peut voir alors les temps comme une map qui donne la valeur des références, avec 
+une implémentation qui utilise des références. 
+
+Ce qu'il faut alors c'est une optimisation qui détecte qu'on ne garde par certains temps
+et que l'on a donc pas à sauvegarder les temps passé ni à construire la liste de blocs
+qui permet de restaurer les références.
+
+Il y a aussi un pb de GC si une référence est modifiée deux fois et qu'aucun temps
+n'est accessible entre les deux modifications, il faudrait raccourcir la liste chaînée,
+sinon on a une fuite de mémoire.  
