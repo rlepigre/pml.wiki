@@ -2,7 +2,7 @@ Dans cette page, on documente les choses à faire rapidement pour avoir un PML s
 
 # Révision de syntaxe
 
-## application sans espaces prioritaires sur l'application avec espace(s)
+## applications sans espace prioritaires sur l'application avec espace(s)
 
 ```
 f S(x) =  f (S(x)).
@@ -42,12 +42,13 @@ pour reconnaitre les variants
 
 ## au niveau type plus homogène entre somme et produit:
 
-  Somme:
-    `A of x | B of y`
-    A of x + B of y
-    x + y = Pi1 of x + Pi2 of y
-    Si les variants on un caractère spécial, disons $ x + y = $1 of x + $2 of y
-    le black bold 0 pour la somme vide
+### Somme:
+    * `A of x | B of y` ou bien  `A of x + B of y`
+    * `x + y` = `Pi1 of x + Pi2 of y`
+    ou si les variants on un caractère spécial, disons $, `x + y` = `$1 of x + $2 of y`
+
+    C'est un argument fort pour le caratère préfixant les variants.
+    * le black bold 0 unicode pour la somme vide
 
   Produit:
     A : x * B : y
