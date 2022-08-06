@@ -91,7 +91,7 @@ Note: déjà fait dans la dernière branche, mais aucun problème pour revenir e
      un problème avec les tuples de taille 1 qui sont inaccessible sans faire { 1 = x }. Donc on sait que les 
      produits unaires ont déjà des problèmes ?
  
-## au niveau type plus homogène entre somme et produit:
+## Syntaxe des types plus homogène entre somme et produit:
 
 ### Somme:
 
