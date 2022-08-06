@@ -11,9 +11,6 @@ Dans cette page, on documente des améliorations possibles de la syntaxe de PML,
 - (-) La syntaxe naturelle pour les constructeurs sans arguments est `S[{}]`, abrégé en `S[]`, mais c'est un peu lourd.
 - (-) La séquence `S[{...}]` est un peu lourde.
 
-### Rendre les espaces significatifs (Christophe) ABANDON
-
-
 ### Classe syntactique distincte pour les variants (Rodolphe, par mail)
 
 Utiliser une marque préfixe ou suffixe pour les variants, par exemple `$S` ou `#S`.
@@ -26,7 +23,15 @@ Utiliser une marque préfixe ou suffixe pour les variants, par exemple `$S` ou `
 
 ### Variable "unbound" = variant (Christophe)
 
+Problème: on a pour l'instant des variants constant sans crochet, mais pour cela on impose les variants avec majuscule
+et tous les autres identifiants en minuscule. Ce n'est pas raisonnable sur les exemples avancés. Le point précédent
+solution aussi ce problème au prix d'un seul caractère.
+
 Pour ça on doit optimiser les messages d'erreur, pour ne pas "confuser" l'utilisateur, mais ça à l'air de pouvoir marcher.
+
+On peut avoir une approche intermédiaire, où on garder les lower_ident imposé pour les valeurs et termes (sorte iota et tau)
+mais on est libre pour toutes les autres sortes. Il y a moins de risque de confusion, car ce n'est que si l'on passe
+un variant dans une application d'ordre supérieur que l'on peut se tromper.
 
 ## accolades pour les blocs, toujours optionnelles, donc deux syntaxes dans certains cas:
   
@@ -37,7 +42,7 @@ Pour ça on doit optimiser les messages d'erreur, pour ne pas "confuser" l'utili
 ## crochets pour les records!!!! parenthèse pour les tuples. Avec la convention
   qui émerge de mettre des records dans les variants, le code commençait à faire ça!
 
-  Plutôt une vigule pour séparer les champs des records.
+## Plutôt une vigule pour séparer les champs des records.
 
 ## au niveau type plus homogène entre somme et produit:
 
@@ -54,45 +59,3 @@ C'est un argument fort pour le caratère préfixant les variants.
 * `x * y = 1 : x * 2 : y` (* ou le caractère unicode \times)
 * le black bold 1 pour le produit vide
 
-# Système de modules
-
-Pour avoir un système de module, il faut transformer la syntaxe du toplevel de PML en un ensemble de sucre syntaxique qui
-utilisent:
-
-* Les records pour les champs calculer 
-* les existentiels pour les types/expressions abstraites. 
-* des redexs pour encoder des types ou expressions concrète.
-* la dot notation qui permet d'accéder aux existentiels.
-* des sous records pour les définitions mutuellement récursives de valeurs
-* des tuples au niveau des expressions ou des paramètres en plus pour les types/expressions mutuellement récursive
-* des let remontés devant le record pour des définitions privées.
- 
-# auto_prove un peu plus stable.
-
-Trop de preuves auto qui ne passent pas devraient passer. Le fait que l'on ait un retour vers le futur dans Timed
-a permis déjà des améliorations et un gain de performance. Il reste des bugs en particulier en présence de record.
-
-# return syntactic sugar
-
-See example https://github.com/rlepigre/pml/blob/check_sub/tests/return.pml
-
-# Compilateur
-
-Le langage étant petit, c'est facile si les variants et les labels de record sont codés par leur hash
-et si on ne cherche pas trop à optimiser les appels de fonctions.
-
-Le mieux est alors de coder les appels de fonctions avec des tails call et un argument pour la pile,
-en utilisant l'une des calling convention de LLVM qui autorise les tails calls.
-
-GC: Boehm ?
-
-# Types de base
-
-Il faudraut avoir au moins
-* entiers de gmp 
-* int32, int64, ...
-* float32, float64
-* tableau immutable
-* caractère et chaîne
-
-Problème: quels axiomes pour certains de ces types ? isomorphisme avec une définition en PML2 pure ?
