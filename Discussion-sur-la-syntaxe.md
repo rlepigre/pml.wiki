@@ -66,8 +66,8 @@ un variant dans une application d'ordre supérieur que l'on peut se tromper.
 
 ## `,` comme séparateur dans les records
 
-  (+) ça devient le standard
-  (-) il reste un ';' dans les types, mais c'est défendable car les types utilisent déjà des virgules. La solution
+- (+) ça devient le standard
+- (-) il reste un ';' dans les types, mais c'est défendable car les types utilisent déjà des virgules. La solution
       est de revoir la syntaxe des types (voir plus bas)
 
 Note: déjà fait dans la dernière branche, mais aucun problème pour revenir en arrière.
@@ -82,11 +82,11 @@ Note: déjà fait dans la dernière branche, mais aucun problème pour revenir e
     désambiguer en faveur du record ?
   * Il y a une autre ambiguïté avec les records qui ont des ';' comme séparation. Mais, de toutes
     façons, on devrait plutôt utiliser des virgules comme python, json, ...
-  (+) code plus légé.
-  (+) standard dans pleins de langage comme C
-  (-) deux syntaxes si on veut des accolades toujours optionnelles pour if, fun et save. Accolade toujours
+ - (+) code plus légé.
+ - (+) standard dans pleins de langage comme C
+ - (-) deux syntaxes si on veut des accolades toujours optionnelles pour if, fun et save. Accolade toujours
      obligatoire pour le case. 
-  (-) l'ambiguïté si dessus pour les records avec un seul champs. Un  peu compensé par le fait que l'on a déjà
+ - (-) l'ambiguïté si dessus pour les records avec un seul champs. Un  peu compensé par le fait que l'on a déjà
      un problème avec les tuples de taille 1 qui sont inaccessible sans faire { 1 = x }. Donc on sait que les 
      produits unaires ont déjà des problèmes ?
  
@@ -105,8 +105,8 @@ C'est un argument fort pour le caratère préfixant les variants.
 * `x * y = 1 : x * 2 : y` (* ou le caractère unicode \times)
 * le black bold 1 pour le produit vide
 
-(+) léger
-(+) bonne dualité entre somme et produit
-(+) très algébrique
-(-) trop algébrique
-(-) ça ne ressemble pas à C et aux autres langages communs qui font des records. 
+- (+) léger
+- (+) bonne dualité entre somme et produit
+- (+) très algébrique
+- (-) trop algébrique
+- (-) ça ne ressemble pas à C et aux autres langages communs qui font des records. 
