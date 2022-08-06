@@ -29,11 +29,12 @@ Utiliser une marque préfixe ou suffixe pour les variants, par exemple `$S` ou `
 - (+) on libère complètement le nommage des autres identifiants
 - (+) cette infix associe naturellement à droite: f S#S#S#x S#Z# sans aucune parenthèse! avec une pririorité plus 
       grande que l'application normale
+- (+) autorise 1# 2# et donc un cucre syntaxique A + B pour [1# of A ; 2# of B] analogue au produit
 - (-) hinabituel et pas super beau (car on n'est pas habitué?) le premier example du book devient Monday#, etc ... peut-être qu'un autre
   caractère (backquote, exclamation mark, arobasse...) serait mieux ?
+- (-) ça fait un infix spécial plus prioritaire que l'application alors que les autres infix sont moins prioritaires. 
 - (?) si on fait ça est-ce que l'on interdit les espaces ? Je dirais oui sinon confusion avec l'application. Mais on ne peut plus aller
      à la ligne
-- (-) ça fait un infix spécial plus prioritaire que l'application alors que les autres infix sont moins prioritaires. 
 
 ### Variable "unbound" = variant (Christophe)
 
