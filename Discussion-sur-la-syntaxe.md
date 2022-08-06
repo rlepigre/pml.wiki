@@ -51,6 +51,7 @@ S~x     Z~      f S~S~S~S~x S~Z~        Cons~(x,y)      Node~{l; x; r}
 S&x     Z&      f S&S&S&S&x S&Z&        Cons&(x,y)      Node&{l; x; r}
 ```
 
+Christophe: mes préférés: # ` @ 
 ### Variable "unbound" = variant (Christophe)
 
 Problème: on a pour l'instant des variants constant sans crochet, mais pour cela on impose les variants avec majuscule
