@@ -27,6 +27,7 @@ Utiliser une marque préfixe ou suffixe pour les variants, par exemple `$S` ou `
 
 - (+) on gagne un caractère sur S#x versus S[x], on perd un caractère sur Z 
 - (+) on libère complètement le nommage des autres identifiants
+- (+) cette infix associe naturellement à droite: f S#S#S#x S#Z# sans aucune parenthèse!
 - (-) hinabituel et pas super beau (car on n'est pas habitué) le premier example du book devient Monday#, etc ... peut-être qu'un autre
   caractère (backquote, exclamation mark, ...) serait mieux ?
 - (?) si on fait ça est-ce que l'on interdit les espaces ?
