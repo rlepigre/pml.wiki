@@ -48,6 +48,7 @@ S@x     Z@      f S@S@S@S@x S@Z@        Cons@(x,y)      Node@{l; x; r}
 S^x     Z^      f S^S^S^S^x S^Z^        Cons^(x,y)      Node^{l; x; r}
 S\x     Z\      f S\S\S\S\x S\Z\        Cons\(x,y)      Node\{l; x; r}
 S~x     Z~      f S~S~S~S~x S~Z~        Cons~(x,y)      Node~{l; x; r}
+S&x     Z&      f S&S&S&S&x S&Z&        Cons&(x,y)      Node&{l; x; r}
 ```
 
 ### Variable "unbound" = variant (Christophe)
