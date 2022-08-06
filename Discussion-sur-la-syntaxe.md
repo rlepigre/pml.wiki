@@ -36,7 +36,7 @@ Utiliser une marque préfixe ou suffixe pour les variants, par exemple `$S` ou `
 - (?) si on fait ça est-ce que l'on interdit les espaces ? Je dirais oui sinon confusion avec l'application. Mais on ne peut plus aller
      à la ligne
 
-Conclusion Christophe: ça me plaît vraiment bien. Si dessous des examples pour choisier le caractère:
+Conclusion Christophe: ça me plaît vraiment bien. Si dessous des exemples pour choisir le caractère:
 
 ```
 S$x     Z$      f S$S$S$S$x S$Z$        Cons$(x,y)      Node${l; x; r}
@@ -52,6 +52,7 @@ S&x     Z&      f S&S&S&S&x S&Z&        Cons&(x,y)      Node&{l; x; r}
 ```
 
 Christophe: mes préférés: # ` @ 
+
 ### Variable "unbound" = variant (Christophe)
 
 Problème: on a pour l'instant des variants constant sans crochet, mais pour cela on impose les variants avec majuscule
