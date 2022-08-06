@@ -21,6 +21,16 @@ Utiliser une marque préfixe ou suffixe pour les variants, par exemple `$S` ou `
 
 **Conclusion (Rodolphe) :** ce qu'on a maintenant n'est pas si mal, et est plus concis en général (même si l'apparence est légèrement plus lourde, principalement sur les exemples triviaux).
 
+### Classe syntaxique postfix pour les variants:
+
+`Z#` pour un variant constant `S#x` pour un variant avec argument.
+
+- (+) on gagne un caractère sur S#x versus S[x], on perd un caractère sur Z 
+- (+) on libère complètement le nommage des autres identifiants
+- (-) hinabituel et pas super beau (car on n'est pas habitué) le premier example du book devient Monday#, etc ... peut-être qu'un autre
+  caractère (backquote, exclamation mark, ...) serait mieux ?
+- (?) si on fait ça est-ce que l'on interdit les espaces ?
+
 ### Variable "unbound" = variant (Christophe)
 
 Problème: on a pour l'instant des variants constant sans crochet, mais pour cela on impose les variants avec majuscule
