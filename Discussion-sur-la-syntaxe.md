@@ -15,7 +15,7 @@ Dans cette page, on documente des améliorations possibles de la syntaxe de PML,
 
 Utiliser une marque préfixe ou suffixe pour les variants, par exemple `$S` ou `#S`.
 - (+) Plus besoin des crochets, on peut appliquer un variant avec l'application "normale".
-- (+) On peut faire `#cons {hd = x; tl = xs}`, qui est moins lourd que `Cons[{hd = x; tl = xs}]` (même nombre de caractères).
+- (+) On peut faire `#cons{hd = x; tl = xs}`, qui est moins lourd que `Cons[{hd = x; tl = xs}]` (un caractère de moins).
 - (-) On a besoin de parenthèses pour `f (#S x)`, au lieu de `f S[x]` avant (2 caractèrs de plus au total).
 - (-) Confusion possible : appliquer un constructeur ce n'est pas comme appliquer une fonction.
 
@@ -25,12 +25,15 @@ Utiliser une marque préfixe ou suffixe pour les variants, par exemple `$S` ou `
 
 `Z#` pour un variant constant `S#x` pour un variant avec argument.
 
-- (+) on gagne un caractère sur S#x versus S[x], on perd un caractère sur Z 
+- (+) on gagne un caractère sur S#x versus S[x], on perd un caractère sur Z# versus Z 
 - (+) on libère complètement le nommage des autres identifiants
-- (+) cette infix associe naturellement à droite: f S#S#S#x S#Z# sans aucune parenthèse!
-- (-) hinabituel et pas super beau (car on n'est pas habitué) le premier example du book devient Monday#, etc ... peut-être qu'un autre
-  caractère (backquote, exclamation mark, ...) serait mieux ?
-- (?) si on fait ça est-ce que l'on interdit les espaces ?
+- (+) cette infix associe naturellement à droite: f S#S#S#x S#Z# sans aucune parenthèse! avec une pririorité plus 
+      grande que l'application normale
+- (-) hinabituel et pas super beau (car on n'est pas habitué?) le premier example du book devient Monday#, etc ... peut-être qu'un autre
+  caractère (backquote, exclamation mark, arobasse...) serait mieux ?
+- (?) si on fait ça est-ce que l'on interdit les espaces ? Je dirais oui sinon confusion avec l'application. Mais on ne peut plus aller
+     à la ligne
+- (-) ça fait un infix spécial plus prioritaire que l'application alors que les autres infix sont moins prioritaires. 
 
 ### Variable "unbound" = variant (Christophe)
 
