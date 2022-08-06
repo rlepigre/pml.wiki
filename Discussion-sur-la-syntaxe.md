@@ -11,17 +11,8 @@ Dans cette page, on documente des améliorations possibles de la syntaxe de PML,
 - (-) La syntaxe naturelle pour les constructeurs sans arguments est `S[{}]`, abrégé en `S[]`, mais c'est un peu lourd.
 - (-) La séquence `S[{...}]` est un peu lourde.
 
-### Rendre les espaces significatifs (Christophe)
+### Rendre les espaces significatifs (Christophe) ABANDON
 
-Rendre les espaces significatifs, avec les applications sans espace prioritaires sur l'application avec espace. L'expression `f S(x)` est donc reconnue comme `f (S(x))`. L'application des variants à argument est une application normale.
-
-**Rodolphe :** je n'aime pas trop cette idée, c'est pas assez usuel. 
-
-**Question (Christophe) :** Faut-il faire ça aussi pour les infix ? On aurait `f x+1` reconnu comme `f (x+1)`, et `f x + 1` reconnu comme `(f x) + 1`.
-
-**Christophe :** Je ne suis pas sur, je préfère toutes les applications prioritaires sur les les infix et espace non significatif sur les infix.
-
-**Rodolphe :** non non non ! Il faut repartir du problème qu'on essaye de résoudre, on va trop loin.
 
 ### Classe syntactique distincte pour les variants (Rodolphe, par mail)
 
