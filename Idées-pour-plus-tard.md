@@ -1,5 +1,35 @@
 Ici on documente les idées qui ne seront pas implantées tout de suite, en général car la théorie n'est pas prête
 
+# Auto et langage de macro
+
+## L'existant
+
+An niveau expression, pml a déjà un très faible langage de macro. On l'utilse par
+exemple pour définir la conjonction et la disjonction dans lib.bool, car on ne
+veut pas des fonctions qui évalue leur argument. 
+
+On peut aussi l'utiliser pour appliquer des lemmes automatiquement sans complexifié le type
+d'une fonciton: On écrit F<x,y> = use lemma x y; f x y
+
+## Pour aller plus loin 
+- avoir un point-fixe niveau expression
+- avoir une analyse de cas qui correspond à l'unification dans equiv.pml
+
+Avec ça, on doit pouvoir implanter la reification. C'est à dire que si on
+a une epxression arithmétique, on peut la transformer en un polynome que l'on évalue.
+Avec la refification on peut transformer un programme PML simplifiant un polynome
+en une tactique de simplification.
+
+Ceci ne pose aucun problème de correction puisque l'on type-check des terms après
+évaluation des macros. Le seul risque sont les macros qui bouclent.
+
+## Pour aller encore plus loin
+
+Il faudrait que les macros puissent stocker des donner dans l'arbre de preuve (le typage du terme donc). 
+Par exemple, si on a une relation d'ordre cmp : a => a => bool. On 
+peut stocker dans l'arbre des preuves toutes les connaissances que l'on accumule
+et lorsque l'on atteind une contradiction, on peut créer le terme de preuve automatiquement.
+
 # Compilateur optimisé
 
 On peut ensuite essayer de récupérer les optimisation de PML1, mais PML2 possède des types vraiment
