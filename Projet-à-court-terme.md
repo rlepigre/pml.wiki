@@ -13,6 +13,26 @@ utilisent:
  
 # auto_prove un peu plus stable.
 
+Auto est complet au sens suivant: on doit pouvoir éliminer toutes les analyses de cas
+et tous les let de totalité d'un terme qui servent à établir une équation, si on configure
+auto avec des entiers assez grand (voir la doc que je mets à jour très vite).
+
+cela commence à être stable et à marcher.
+
+Il reste quelques choses importantes:
+
+* tester un peu plus la complétude.
+
+* générer le terme de preuve pour pouvoir revérifier la preuve sans auto et que la correction
+ne dépende pas de auto. On pourra aussi sauver ce terme pour ne pas refaire la preuve. 
+
+* éliminer les cases et les totalités initile du terme. Pour cela il faut que la piscine soit instrumenté pour
+que l'on sache quelles sont les hypothèses qui interviennent dans une contradiction.
+
+* Cela donnera aussi les deux optimisations classique: évitement des autres cas dans un case (c'est à dire élimination
+d'une analyse de cas qui en fait ne sert pas) et apprentissage de clause, c'est à dire réutilisation d'un terme
+à un autre endroi.
+
 Trop de preuves auto qui ne passent pas devraient passer. Le fait que l'on ait un retour vers le futur dans Timed
 a permis déjà des améliorations et un gain de performance. Il reste des bugs en particulier en présence de record.
 
